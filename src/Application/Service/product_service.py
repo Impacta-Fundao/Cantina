@@ -52,7 +52,8 @@ class ProductService:
     @staticmethod
     def listar_produtos():
         produtos = Produto.query.all()
-        if not produtos: raise ProductException("Não foram encontrados produtos cadastrados")
+        if not produtos: []
+        # if not produtos: raise ProductException("Não foram encontrados produtos cadastrados")
         return [ReturnProducts.products(p) for p in produtos]
 
     @staticmethod

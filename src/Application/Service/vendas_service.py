@@ -19,7 +19,7 @@ class VendasService:
     def get_vendas_all():
         vendas = Vendas.query.all()
         if not vendas:
-            raise VendasException("Não foram encontrados vendas cadastrados")
+            return []
         return [ReturnVendas.vendas(v) for v in vendas]
 
     @staticmethod
@@ -47,7 +47,7 @@ class VendasService:
         resultados = query.all()
 
         if not resultados:
-            raise VendasException(f"Não foram encontradas vendas para o ano de {year}")
+            []
 
         dados_meses = [
             {
@@ -120,7 +120,7 @@ class VendasService:
         ).all()
 
         if not resultados:
-            raise VendasException(f"Não foram encontrados produtos para o ano de {year}")
+            []
 
         dados = [
             {

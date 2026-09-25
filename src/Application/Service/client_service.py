@@ -64,7 +64,7 @@ class ClientService:
     @staticmethod
     def listar_clientes():
         clientes = Cliente.query.all()
-        if not clientes: raise ClientException("Não foram encontrados clientes cadastrados")
+        if not clientes: []
         return [ReturnClients.clients(c) for c in clientes]
 
     @staticmethod
